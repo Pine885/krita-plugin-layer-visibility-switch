@@ -1,26 +1,43 @@
 # Layer Visibility Switch
 
-A simple Krita plugin that allows you to navigate your layer stack while automatically toggling visibility.
+A Krita action plugin that moves layer focus up or down while toggling
+visibility, for a quick "solo" pass through a layer stack.
 
 ## What it does
-This plugin implements a "Solo" navigation mode for your layers. When you move the active layer focus up or down:
-- The **previous** active layer is automatically set to **invisible**.
-- The **new** active layer is automatically set to **visible**.
 
-This is ideal for quickly cycling through layers to see them individually without manually clicking the visibility eye icon for each one.
+- **Switch Visibility Up** hides the active layer and selects the layer above
+  it, making that layer visible.
+- **Switch Visibility Down** hides the active layer and selects the layer below
+  it, making that layer visible.
+- Only layers that share the active layer's parent are visited.
+
+This is useful for quickly checking layers one at a time without clicking the
+visibility eye for each one.
 
 ![switchvisibilitylayer.gif](https://github.com/Pine885/krita-plugin-layer-visibility-switch/blob/main/switchvisibilitylayer.gif)
 
 ## Installation
-1. In Krita, go to **Tools** $\rightarrow$ **Scripts** $\rightarrow$ **Import Python Plugin from File...**
-2. Select the `layer-visibility-switch.zip` file.
-3. Restart **Krita**.
-4. Go to **Settings** $\rightarrow$ **Configure Krita** $\rightarrow$ **Python Plugin Manager**.
-5. Find **Layer Visibility Switch** in the list, check the box to enable it, and click **OK**.
-6. Restart **Krita** one more time.
 
-## Setting Keyboard Shortcuts
-The plugin automatically installs its action definitions. To assign keys:
-1. Go to **Settings** $\rightarrow$ **Configure Krita** $\rightarrow$ **Keyboard Shortcuts**.
-2. Search for **"Layer Visibility Switch"**.
-3. Assign your preferred keys to **Switch Visibility Up** and **Switch Visibility Down**.
+1. In Krita, go to **Tools > Scripts > Import Python Plugin from File...**
+2. Select `layer-visibility-switch.zip`.
+3. Restart Krita.
+4. Go to **Settings > Configure Krita > Python Plugin Manager**, enable
+   **Layer Visibility Switch**, and click **OK**.
+5. Restart Krita again.
+
+## Keyboard shortcuts
+
+The plugin installs its action definitions automatically. Open **Settings >
+Configure Krita > Keyboard Shortcuts**, search for **Layer Visibility Switch**,
+and assign keys to **Switch Visibility Up** and **Switch Visibility Down**.
+
+## Compatibility
+
+Krita 5 and Krita 6 development builds are supported.
+
+## Limits
+
+- The action only moves within the active layer's parent group or the top
+  level. Use Layer Group Switcher to cross group boundaries.
+- At the top or bottom of a group, the action does nothing and leaves the
+  active layer visible.
